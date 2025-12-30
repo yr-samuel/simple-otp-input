@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Input</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .otp-container {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      height: 50px;
+      width: 50px;
+      text-align: center;
+      padding: 0;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="otp-container">
+    <input type="text" data-id="otp-1" maxlength="1">
+    <input type="text" data-id="otp-2" maxlength="1">
+    <input type="text" data-id="otp-3" maxlength="1">
+    <input type="text" data-id="otp-4" maxlength="1">
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('[data-id^="otp"]');
+
+    inputs.forEach(input => {
+      const parent = input.parentElement;
+
+      input.addEventListener('input', event => {
+        if (parent.lastElementChild === input) {
+          return;
+        }
+
+        if (event.target.value.length) {
+          input.nextElementSibling.focus();
+        }
+      });
+
+      if (parent.firstElementChild === input) {
+        return;
+      }
+
+      input.addEventListener('keydown', event => {
+        if (event.key !== 'Backspace') {
+          return;
+        }
+
+        setTimeout(() => input.previousElementSibling.focus(), 0);
+      });
+    });
+  </script>
+</body>
+</html>
+
